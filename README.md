@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 📝 Next.js + MySQL Task Management CRUD
 
-## Getting Started
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-15-blue)](https://nextjs.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)](https://www.mysql.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-ORM-green)](https://www.prisma.io/)
 
-First, run the development server:
+A simple **Task Management** application built with **Next.js 15**, **MySQL**, and **Prisma**, featuring full **CRUD functionality** (Create, Read, Update, Delete). This project demonstrates REST API usage with Axios and a responsive UI with Tailwind CSS.
 
+---
+
+## 🚀 Features
+
+- Add a new task
+- Edit existing tasks
+- Delete tasks
+- Mark tasks as done or pending
+- Responsive table design with Tailwind CSS
+- REST API powered by Next.js API Routes
+- MySQL database integration via Prisma
+
+---
+
+## 🛠 Tech Stack
+
+| Frontend | Backend | Database | ORM   | HTTP Client | Styling      |
+|----------|---------|---------|-------|------------|-------------|
+| Next.js  | Next.js | MySQL   | Prisma| Axios      | Tailwind CSS|
+
+---
+
+## ⚡ Setup & Installation
+## install next and then install prisma and axios
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm i @prisma/client prisma axios
+```
+## Prisma Setup
+```bash
+npx prisma init
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## And then setup DATABASEURL in .env
+DATABASE_URL="mysql://root:password@localhost:3306/db_name"
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Generate prisma client
+```bash
+npx prisma generate
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## and then create database and run
+```bash
+npx prisma migrate dev --name init
+```
